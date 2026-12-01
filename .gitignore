@@ -1,0 +1,31 @@
+# Python bytecode & packaging artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Raw Spanish Excel workbooks & confidential clinical sheets (keep public repo English CSV only)
+*.xlsx
+*.xls
+
+# LaTeX build auxiliaries
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/*.toc
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

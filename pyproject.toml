@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cmj-study"
+version = "1.0.0"
+description = "Reproducible statistical analysis and visualization pipeline for lower-limb morphology and countermovement jump performance in competitive female cheerleaders."
+readme = "README.md"
+license = { text = "MIT (code) / CC-BY-4.0 (data)" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Katherine Mishell Jarrín Gordillo" },
+  { name = "Israel Santiago Vinueza Fernández" },
+]
+keywords = [
+  "cheerleading",
+  "countermovement-jump",
+  "biomechanics",
+  "femoral-length",
+  "bioelectrical-impedance",
+  "reproducible-research",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+  "openpyxl>=3.1",
+]
+
+[project.scripts]
+cmj-prepare = "cmj_study.prepare_dataset:main"
+cmj-analyze = "cmj_study.statistical_analysis:main"
+cmj-figures = "cmj_study.visualization:main"
+cmj-pipeline = "cmj_study.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

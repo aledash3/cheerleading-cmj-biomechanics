@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this dataset, analysis code, or figures in your research, please cite this repository and the associated Zenodo dataset."
+type: software
+title: "Cheerleading CMJ Biomechanics: Lower-Limb Morphology, Segmental Muscle Mass, and Countermovement Jump Performance"
+version: 1.0.0
+date-released: 2026-02-01
+license: MIT
+repository-code: "https://github.com/aledash3/cheerleading-cmj-biomechanics"
+authors:
+  - family-names: "Jarrín Gordillo"
+    given-names: "Katherine Mishell"
+    affiliation: "Master's Program in Sports and Exercise Therapy, Faculty of Health and Wellness, Pontificia Universidad Católica del Ecuador (PUCE)"
+  - family-names: "Vinueza Fernández"
+    given-names: "Israel Santiago"
+    affiliation: "Master's Program in Sports and Exercise Therapy, Faculty of Health and Wellness, Pontificia Universidad Católica del Ecuador (PUCE)"
+keywords:
+  - cheerleading
+  - countermovement jump
+  - femoral length
+  - segmental muscle mass
+  - bioelectrical impedance
+  - biomechanics
+  - reproducible research
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.XXXXXXX"
+    description: "Placeholder for Zenodo Dataset DOI (update upon upload)"

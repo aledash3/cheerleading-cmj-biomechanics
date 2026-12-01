@@ -1,0 +1,49 @@
+{
+  "sample_size": 20,
+  "body_mass_mean_kg": 61.77,
+  "cmj_height_mean_cm": 23.412,
+  "primary_hypotheses": [
+    {
+      "predictor": "femoral_length_cm",
+      "outcome": "cmj_height_cm",
+      "n": 20,
+      "pearson_r": 0.0438,
+      "ci95_low": -0.4066,
+      "ci95_high": 0.477,
+      "r_squared": 0.0019,
+      "t_statistic": 0.1858,
+      "pearson_p": 0.85465,
+      "magnitude": "trivial",
+      "spearman_rho": -0.0137,
+      "spearman_p": 0.954392
+    },
+    {
+      "predictor": "thigh_muscle_mass_inbody",
+      "outcome": "cmj_height_cm",
+      "n": 20,
+      "pearson_r": 0.2162,
+      "ci95_low": -0.2502,
+      "ci95_high": 0.6012,
+      "r_squared": 0.0468,
+      "t_statistic": 0.9396,
+      "pearson_p": 0.359873,
+      "magnitude": "small",
+      "spearman_rho": 0.1454,
+      "spearman_p": 0.540812
+    },
+    {
+      "predictor": "calf_muscle_mass_inbody",
+      "outcome": "cmj_height_cm",
+      "n": 20,
+      "pearson_r": 0.2392,
+      "ci95_low": -0.2273,
+      "ci95_high": 0.6165,
+      "r_squared": 0.0572,
+      "t_statistic": 1.0454,
+      "pearson_p": 0.309679,
+      "magnitude": "small",
+      "spearman_rho": 0.1941,
+      "spearman_p": 0.412275
+    }
+  ]
+}

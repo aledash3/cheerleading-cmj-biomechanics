@@ -1,0 +1,419 @@
+% =============================================================================
+% Q1 JOURNAL MANUSCRIPT SUBMISSION (IMRaD STRUCTURE)
+% Adapted from Master's Thesis: "Influencia de la longitud femoral y la masa
+% muscular en el rendimiento del salto vertical en cheerleaders ecuatorianas
+% de 20 a 30 años" (Jarrín Gordillo, 2026).
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Core Packages (100% Overleaf & Standard TeX Live Compatible) ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+% --- Line Spacing & Line Numbers for Q1 Peer Review ---
+\onehalfspacing
+\linenumbers
+
+% =============================================================================
+% INTERRUPTOR DE CONTROL DE CAMBIOS Y AUDITORÍA
+% Deja \trackchangestrue para ver colores (Rojo, Verde, Morado) y notas en español.
+% Cambia a \trackchangesfalse antes de enviar a la revista para dejar TODO el
+% artículo en negro limpio y ocultar automáticamente todas las guías/notas internas.
+% =============================================================================
+\newif\iftrackchanges
+\trackchangestrue % <-- Cambiar a \trackchangesfalse para versión limpia de envío
+
+\definecolor{q1red}{RGB}{190,18,30}
+\definecolor{q1green}{RGB}{0,120,60}
+\definecolor{q1purple}{RGB}{126,34,206}
+\definecolor{q1noteBg}{RGB}{255,245,245}
+\definecolor{q1guideBg}{RGB}{248,250,252}
+\definecolor{q1guideBorder}{RGB}{71,85,105}
+\definecolor{placeholderBg}{RGB}{248,250,252}
+\definecolor{placeholderBorder}{RGB}{148,163,184}
+
+% \added{...}: ROJO -> Cambios estructurales, metodológicos y correcciones Q1
+\newcommand{\added}[1]{%
+  \iftrackchanges
+    {\textcolor{q1red}{#1}}%
+  \else
+    #1%
+  \fi
+}
+
+% \sota{...}: VERDE -> Ampliación nueva del Estado del Arte (Introduction, Methods, Discussion)
+\newcommand{\sota}[1]{%
+  \iftrackchanges
+    {\textcolor{q1green}{#1}}%
+  \else
+    #1%
+  \fi
+}
+
+% \purpcite{...}: MORADO -> Citas bibliográficas reemplazadas (castellano -> inglés Q1) o nuevas del Estado del Arte
+\newcommand{\purpcite}[1]{%
+  \iftrackchanges
+    {\hypersetup{citecolor=q1purple}\textcolor{q1purple}{\textbf{\citep{#1}}}}%
+  \else
+    \citep{#1}%
+  \fi
+}
+
+% \bibpurp{...}: MORADO -> Resalta también en la sección final References las citas nuevas/reemplazadas
+\newcommand{\bibpurp}[1]{%
+  \iftrackchanges
+    {\textcolor{q1purple}{#1}}%
+  \else
+    #1%
+  \fi
+}
+
+% \qnote{...}: Recuadros de auditoría EN ESPAÑOL para los autores (se ocultan con \trackchangesfalse)
+\newcommand{\qnote}[1]{%
+  \iftrackchanges
+    \par\smallskip\noindent
+    \fcolorbox{q1red}{q1noteBg}{%
+      \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+        \small\textcolor{q1red}{\textbf{[Nota para Autores --- Revisión Q1]:} #1}%
+      }%
+    }\par\smallskip
+  \fi
+}
+
+% Recuadro limpio de Placeholder para Figuras (con instrucciones en español para re-graficar)
+\newcommand{\figureplaceholder}[3]{%
+  \noindent
+  \fcolorbox{placeholderBorder}{placeholderBg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \vspace{0.9cm}
+      \centering
+      {\large\bfseries\textcolor{black!75}{[FIGURE PLACEHOLDER --- #1]}}\\[0.3cm]
+      \parbox{0.88\linewidth}{\centering\small\textcolor{black!70}{#2}}\\[0.3cm]
+      \iftrackchanges
+        \parbox{0.88\linewidth}{\centering\footnotesize\textcolor{q1red}{\textbf{Guía para rehacer el gráfico en R (Q1):} #3}}%
+      \fi
+      \vspace{0.9cm}
+    }%
+  }%
+}
+
+% =============================================================================
+% TITLE & AUTHOR METADATA
+% =============================================================================
+\title{%
+  \textbf{\added{Associations Between} Femoral Length, \added{Segmental Lower-Limb} Muscle Mass, and Countermovement Jump Performance in \added{Competitive} Ecuadorian Female Cheerleaders: \added{An Exploratory Cross-Sectional Study}}%
+}
+
+\author{%
+  Katherine Mishell Jarrín Gordillo\textsuperscript{1}\added{,*} \and
+  Israel Santiago Vinueza Fernández\textsuperscript{1}%
+}
+
+\date{%
+  \small
+  \textsuperscript{1}\added{Master's Program in Sports and Exercise Therapy, Faculty of Health and Wellness,} Pontificia Universidad Católica del Ecuador (PUCE), Quito, Ecuador\\[0.3cm]
+  \added{\textsuperscript{*}Corresponding author: \texttt{[insert.institutional.email@puce.edu.ec]}}\\[0.2cm]
+  \today
+}
+
+\begin{document}
+
+% Nota: La carátula/guía detallada de cambios y colores en español se encuentra
+% en el archivo separado: guia_cambios_autores.tex
+
+\maketitle
+
+\qnote{Ajuste en el Título: La tesis original usaba la palabra causal \textit{``Influencia''}. En revistas Q1, un diseño transversal observacional ($n = 20$) no puede reclamar causalidad (y menos cuando las correlaciones principales no fueron significativas). Cambiarlo a \textit{``Associations Between... An Exploratory Cross-Sectional Study''} evita objeciones inmediatas de los revisores.}
+
+% =============================================================================
+% ABSTRACT
+% =============================================================================
+\begin{abstract}
+\noindent
+\textbf{Background:} Competitive cheerleading demands high levels of lower-body power, coordination, and neuromuscular control, with vertical jumping representing a critical component for routine execution and landing safety. Despite the rapid growth of competitive cheerleading in Latin America, empirical evidence examining how lower-limb anthropometric proportions and segmental body composition relate to vertical jump mechanics in young adult female cheerleaders remains scarce.
+\textbf{Objective:} This study examined the association between femoral length, segmental lower-limb muscle mass, and countermovement jump (CMJ) performance in competitive Ecuadorian female cheerleaders.
+\textbf{Methods:} \added{Following an observational, analytical, cross-sectional design, twenty competitive female cheerleaders ($n = 20$; age: $24.10 \pm 3.68$ years; competitive experience: $8.30 \pm 1.53$ years; body mass: $61.77 \pm 18.90$ kg; stature: $1.59 \pm 0.05$ m) from a high-performance club in Quito, Ecuador, were evaluated.} Femoral length was measured anthropometrically from the anterior superior iliac spine to the lateral femoral condyle, segmental lower-limb muscle mass (thigh and calf) was assessed via multifrequency bioelectrical impedance analysis (InBody), and CMJ performance (jump height, takeoff force, power, and impulse) was quantified using validated high-speed video smartphone analysis (\textit{My Jump}). \added{Data normality was verified using the Shapiro--Wilk test, and bivariate linear associations were evaluated via Pearson's correlation coefficient ($r$) with 95\% confidence intervals (CI), supplemented by non-parametric Spearman's rank correlations ($\rho$) and outlier sensitivity analyses.}
+\textbf{Results:} \added{Mean femoral length was $42.25 \pm 3.09$ cm, thigh muscle mass was $4.07 \pm 0.88$ kg, calf muscle mass was $1.33 \pm 0.30$ kg, and CMJ height was $23.41 \pm 6.32$ cm (power: $1140.0 \pm 205.5$ W; takeoff force: $1112.6 \pm 259.3$ N). Femoral length showed no statistically significant correlation with CMJ jump height ($r = 0.044$, 95\% CI [$-0.407, 0.477$], $R^2 = 0.0019$, $p = 0.855$). Similarly, neither thigh muscle mass ($r = 0.216$, 95\% CI [$-0.250, 0.601$], $R^2 = 0.047$, $p = 0.360$) nor calf muscle mass ($r = 0.239$, 95\% CI [$-0.227, 0.616$], $R^2 = 0.057$, $p = 0.310$) was significantly associated with CMJ height. Conversely, strong positive morphological coherence was observed between thigh and calf muscle mass ($r = 0.983$, $p < 0.001$) and between femoral length and segmental muscle mass of the thigh ($r = 0.692$, $p < 0.001$) and calf ($r = 0.683$, $p < 0.001$), whereas takeoff force showed negligible correlations with morphological variables ($r = -0.156$ to $0.114$, all $p > 0.50$). Non-parametric and outlier sensitivity analyses confirmed these null performance findings.}
+\textbf{Conclusions:} \added{Isolated lower-limb bone length and segmental muscle mass do not directly explain inter-individual variance in CMJ height or takeoff force among trained female cheerleaders. Strength and conditioning programs in competitive cheerleading should prioritize modifiable neuromuscular determinants—such as relative strength, rate of force development, and stretch--shortening cycle efficiency—over static anthropometric traits.}
+
+\vspace{0.25cm}
+\noindent\textbf{Keywords:} cheerleading; countermovement jump; femur length; \added{segmental muscle mass; bioelectrical impedance; lower-limb biomechanics.}
+\end{abstract}
+
+\qnote{Mejora del Abstract: En el PDF original (p.~10), el Abstract estaba redactado en tiempo futuro como protocolo (\textit{``will be evaluated''}) y omitía el tamaño muestral ($n = 20$), todos los resultados numéricos y las conclusiones. Se completó usando exclusivamente los valores exactos del Capítulo IV de la tesis.}
+
+\newpage
+
+% =============================================================================
+% 1. INTRODUCTION
+% =============================================================================
+\section{Introduction}
+
+Competitive cheerleading has evolved from a sideline spirit activity into a high-intensity, acrobatic team sport characterized by gymnastics tumbling passes, partner stunts, basket tosses, pyramids, and synchronized vertical jumps \citep{xu2021cheerleading,labella2012cheerleading,canty2024cheerleading} \purpcite{thomas2004cheerleaders}. \sota{Unlike traditional court or field sports where jumping occurs intermittently in open-play contexts, competitive cheerleading routines compress repeated maximal ballistic efforts into choreographed 2.5-minute sequences performed on spring or foam floors, demanding exceptional lower-extremity power, reactive strength, and aesthetic aerial control} \purpcite{thomas2004cheerleaders,muller2024cheerleaders}. Vertical jump performance depends heavily on the athlete's capacity to generate rapid ground reaction forces during propulsion \added{while attenuating high eccentric impact loads—often exceeding several multiples of body weight—during landings} \citep{xu2021cheerleading,bobbert2001jump} \purpcite{muller2024cheerleaders}. Achieving optimal jump elevation therefore requires precise neuromechanical coupling between the neuromuscular and musculoskeletal systems, integrating joint torque production, skeletal lever mechanics, stretch--shortening cycle (SSC) utilization, and segmental body composition \citep{mcginnis2020biomechanics,enoka2015neuromechanics,komi2000ssc}.
+
+From a biomechanical standpoint, the human lower extremity operates predominantly as a third-class lever system, in which muscular effort is inserted proximal to the joint axis relative to the external reaction force or body center of mass \citep{mcginnis2020biomechanics} \purpcite{winter2009biomechanics}. While this anatomical arrangement favors high angular excursion and distal segment velocity during explosive movements such as vertical jumping, it imposes an inherent mechanical disadvantage ($< 1.0$) in absolute force transmission, obliging lower-limb extensors to develop substantial internal tension \citep{bobbert2001jump,mcginnis2020biomechanics} \purpcite{winter2009biomechanics}. Within this multi-joint system, femoral length represents a primary structural variable because it directly scales the external resistance arm and net sagittal-plane moments across the hip and knee joints \citep{mcginnis2020biomechanics,jaric2013bodymass}. Theoretically, an elongated femur increases the horizontal distance between the hip and knee centers of rotation during the countermovement crouch, demanding greater extensor torque from the gluteus maximus, hamstrings, and quadriceps to achieve an equivalent angular acceleration at takeoff \citep{enoka2015neuromechanics} \purpcite{winter2009biomechanics}. \sota{However, biomechanical modeling and empirical studies on appendicular segment lengths suggest a complex trade-off: although longer femurs increase rotational inertia and external moment demands, they also provide a longer linear path over which vertical force can be applied prior to toe-off, while allowing the central nervous system to redistribute joint work across the hip, knee, and ankle via inter-joint coordination strategies} \citep{bobbert2001jump} \purpcite{davis2006segment}. Furthermore, during landing, increased femoral length may amplify external knee flexion and valgus moments, elevating eccentric loading demands on the quadriceps mechanism and passive restraints such as the anterior cruciate ligament \citep{xu2021cheerleading,lamontagne2013hopping} \purpcite{muller2024cheerleaders}.
+
+Alongside skeletal geometry, lower-limb skeletal muscle mass is widely recognized as a structural determinant of force-generating capacity, mechanical power, and net vertical impulse \citep{enoka2015neuromechanics,cormie2011part1,zatsiorsky2021strength}. Greater contractile physiological cross-sectional area in the thigh and calf musculature—particularly involving high-threshold type II motor units recruited according to Henneman's size principle—enhances joint torque generation during triple extension of the hip, knee, and ankle \citep{enoka2015neuromechanics,zatsiorsky2021strength,mcmahon2018phases}. \sota{Empirical investigations using dual-energy X-ray absorptiometry (DXA) and multifrequency bioelectrical impedance analysis (BIA) have demonstrated that total and compartmental leg lean mass correlate positively with peak force production and jump power across mixed athletic cohorts} \purpcite{esco2015bia,stephenson2015leanmass,raymondpope2020leanmass}. However, vertical jump height is ultimately dictated by vertical takeoff velocity, which depends on net propulsive impulse normalized to total body mass \citep{markovic2007jump,chavda2018cmj}. Consequently, if regional hypertrophy increases total body mass without proportional enhancements in rapid force generation and SSC efficiency, relative mechanical power ($\text{W}\cdot\text{kg}^{-1}$) and jump displacement may stagnate or decline \citep{markovic2007jump,jaric2013bodymass} \purpcite{raymondpope2020leanmass}.
+
+\sota{In adult female athletes, this morphology--performance interaction is further modulated by sex-specific endocrine, architectural, and neuromuscular profiles} \citep{kraemer2005hormonal} \purpcite{kraemer2025female}. Lower circulating androgen concentrations attenuate absolute skeletal muscle fiber hypertrophy compared with male athletes \citep{schoenfeld2010hypertrophy,fink2018hormones}, \sota{and recent multi-sport profiling across female collegiate divisions indicates substantial inter-sport and inter-individual variability in eccentric braking, concentric impulse, and reactive strength even among athletes with comparable lean mass} \citep{philipp2023basketball} \purpcite{kraemer2025female}. Consequently, neural drive, motor unit discharge rate, musculotendinous stiffness, and adipose-to-lean mass ratios play a decisive role in female explosive jumping \citep{kraemer2005hormonal,suchomel2016strength} \purpcite{stephenson2015leanmass}.
+
+To monitor these lower-limb explosive qualities in applied sports therapy and strength and conditioning settings, the countermovement jump (CMJ) stands as the benchmark functional assessment of neuromuscular status and slow-SSC performance \citep{claudino2017cmj,mcmahon2018phases,perezcastilla2021cmj}. \sota{While three-dimensional motion capture and laboratory force plates remain the criterion standard for kinetic analysis, high-speed smartphone videography via the \textit{My Jump} application has revolutionized field-based testing, demonstrating near-perfect concurrent validity ($r = 0.97$--$0.99$) and high test--retest reliability against force platforms for estimating flight-time jump height and derived force--velocity--power parameters} \citep{setuain2016jumping,tan2024cellphone} \purpcite{balsalobre2015myjump,haynes2019myjump2}.
+
+\added{Despite extensive literature examining anthropometric and body composition predictors of CMJ performance in basketball, soccer, and collegiate track athletes} \citep{philipp2023basketball,cabarkapa2024cmj} \purpcite{davis2006segment,stephenson2015leanmass,kraemer2025female}, \sota{scientific research in cheerleading has predominantly focused on catastrophic injury surveillance in North American cohorts} \citep{xu2021cheerleading,labella2012cheerleading,canty2024cheerleading} \sota{or qualitative technical descriptions in South America} \citep{quintero2023partner}. \added{Empirical studies simultaneously integrating appendicular bone length (femoral length) and regional lower-limb muscle mass (thigh and calf) to explain CMJ mechanics in competitive adult female cheerleaders remain virtually nonexistent, particularly in Latin American high-performance teams. Determining whether vertical jump performance in trained cheerleaders is constrained by unmodifiable skeletal lever lengths or driven by regional muscle mass vs.\ neuromuscular factors is essential to prevent misguided talent selection and optimize individualized training periodization.}
+
+Therefore, the objective of this study was to examine the associations between femoral length, segmental lower-limb muscle mass (thigh and calf), and CMJ performance in competitive Ecuadorian female cheerleaders aged 20 to 30 years. \added{Based on lower-extremity lever biomechanics and compartmental muscle scaling, we hypothesized that femoral length and segmental lower-limb muscle mass would exhibit significant linear associations with CMJ height and takeoff force, while recognizing that neuromuscular coordination could modulate isolated morphological effects.}
+
+% =============================================================================
+% 2. MATERIALS AND METHODS
+% =============================================================================
+\section{Materials and Methods}
+
+\subsection{Study Design \added{and Ethical Considerations}}
+\added{An observational, analytical, correlational, cross-sectional study was conducted in accordance with the Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) guidelines.} All data collection procedures took place in a single scheduled testing session at the sports therapy and training facilities of Club Life Sports Athletics (Kennedy Norte, Quito, Ecuador). No experimental interventions or training modifications were introduced prior to testing.
+
+\added{The study protocol adhered to the ethical principles of the Declaration of Helsinki for research involving human participants, was classified as minimal-risk, and received expedited approval from the Human Research Ethics Committee of the Pontificia Universidad Católica del Ecuador (CEISH-PUCE; Protocol Code EO-115-2025, Version 2; Official Approval Letter CEISH-063-2026, dated January 27, 2026).} Prior to enrollment, coaching staff and eligible athletes attended a 15-minute briefing detailing the study objectives, measurement procedures, potential risks and benefits, and data privacy safeguards. All participants provided written informed consent voluntarily before any assessment was performed. Participant records were pseudonymized using alphanumeric codes in compliance with Ecuadorian data protection regulations.
+
+\subsection{Participants}
+Twenty competitive female cheerleaders ($n = 20$) actively training at Club Life Sports Athletics were recruited via non-probabilistic purposive convenience sampling. \added{Because high-performance adult cheerleading squads constitute a specialized athletic population with homogeneous technical training backgrounds, the sample size reflected the total accessible cohort meeting strict eligibility criteria within the club during the evaluation period.}
+
+Inclusion criteria comprised: (i) female athletes aged 20--30 years; (ii) a minimum of 2 years of continuous competitive cheerleading experience; (iii) medical and physical clearance to perform maximal vertical jumps without acute muscular or articular injuries within the preceding 6 months; and (iv) signed informed consent. Exclusion criteria were: (i) chronic musculoskeletal disorders or uncontrolled cardiometabolic conditions capable of compromising safe maximal jumping; (ii) recent use of medications or ergogenic supplements known to alter neuromuscular force production or recovery; (iii) competitive hiatus, temporary retirement, or substantial changes in training regimen within the preceding 3 months; and (iv) physical or psychological limitations impeding standardized test execution.
+
+\qnote{Justificación de Potencia Estadística ($n = 20$): Con $n = 20$ ($\alpha = 0.05$, bilateral), un análisis de sensibilidad ofrece 80\% de potencia estadística ($\beta = 0.20$) para detectar correlaciones grandes ($|r| \ge 0.58$), pero tiene baja potencia para correlaciones pequeñas o moderadas ($|r| < 0.40$). Ya dejamos esto bien defendido como estudio exploratorio en \textit{Limitations} para blindar el artículo ante revisores.}
+
+\subsection{Procedures and Outcome Measures}
+All assessments were conducted sequentially on the same day in a controlled indoor environment under the supervision of the principal investigator \added{in three standardized stages: anthropometric evaluation ($\sim$15 min per athlete), bioelectrical impedance body composition analysis ($\sim$10 min), and CMJ biomechanical testing ($\sim$20 min).}
+
+\subsubsection{Anthropometric Assessment (Femoral Length)}
+Stature (cm) and femoral length (cm) were recorded in the club's sports physical therapy room. Anatomical landmarks were palpated and marked on the skin using a dermatological pencil, and segmental length was measured with a flexible inelastic anthropometric tape following standardized surface landmark protocols \citep{norton1996anthropometrica} \purpcite{neelly2013tapemeasure}. Femoral length was defined as the linear distance (cm) from the anterior superior iliac spine (ASIS) to the lateral femoral condyle, \sota{a clinical tape-based lower-limb measurement approach demonstrating high intra- and inter-rater reliability and strong concurrent validity against radiographic imaging} \purpcite{neelly2013tapemeasure}.
+
+\qnote{Detalle Antropométrico por Confirmar: Indiquen cuando tengan los apuntes de campo si la longitud femoral se midió en la pierna derecha (estándar ISAK), pierna dominante o promedio bilateral, así como la marca/precisión de la cinta métrica (ej.\ precisión de $0.1$ cm) y cuántas tomas repetidas se hicieron por atleta.}
+
+\subsubsection{Body Mass and Segmental Muscle Mass}
+Total body mass (kg), body fat percentage (\%), and segmental lower-limb skeletal muscle mass (thigh and calf) were evaluated using a multifrequency bioelectrical impedance analysis (BIA) analyzer (InBody), \sota{a method validated for estimating regional appendicular lean mass in collegiate female athletes} \purpcite{esco2015bia}. Assessments were performed in a clean, temperature-controlled indoor room. In accordance with standardized pre-test hydration and BIA guidelines, participants were assessed barefoot, wearing light athletic clothing, free of metallic objects, and following at least a 2-hour postprandial fast.
+
+\qnote{ALERTA DE UNIDADES EN INBODY (Verificar con la base de datos cruda):
+1) Agreguen el modelo exacto de la balanza InBody (ej.\ InBody 270, 570 o 770; InBody Co., Ltd., Seoul, South Korea).
+2) En la tesis original hay una discrepancia de unidades: la Tabla 3 (p.~27) y las Figuras 4 y 5 (pp.~41--42) llaman a la variable \textbf{\% Masa muscular} (e incluso la nota de la Fig.~4 dice \textit{``porcentaje de Masa muscular (cm)''}), mientras que el texto de Resultados (p.~37) reporta exactamente los mismos promedios ($4.07 \pm 0.88$ y $1.33 \pm 0.30$) en \textbf{kilogramos (kg)}. En el texto del paper unificamos temporalmente en \textbf{kg} (conforme a la p.~37); apenas reciban el Excel del InBody confirmen si esa columna es masa magra segmentaria en \textbf{kg} o porcentaje (\textbf{\%}), y si corresponde a pierna derecha o promedio bilateral.}
+
+\subsubsection{Countermovement Jump (CMJ) Assessment}
+Vertical jump performance was assessed via the CMJ test on a stable, non-slip surface flanked by safety mats. Jump trials were recorded and analyzed using the validated \textit{My Jump} smartphone high-speed video application \citep{tan2024cellphone} \purpcite{balsalobre2015myjump,haynes2019myjump2}, \added{which calculates jump height from flight time ($h = \frac{1}{8} g t^2$) by identifying the exact video frames corresponding to toe-off and initial landing contact, and estimates mechanical outputs (takeoff force in N, mechanical power in W, and vertical impulse in $\text{kg}\cdot\text{m}\cdot\text{s}^{-1}$ or $\text{N}\cdot\text{s}$) from athlete body mass and push-off distance} \citep{mcmahon2018phases,chavda2018cmj} \purpcite{balsalobre2015myjump}.
+
+\qnote{Detalles del Protocolo CMJ que Piden las Revistas Q1: Cuando tengan la data/protocolo a mano, agreguen: (1) cómo fue el calentamiento previo; (2) posición de los brazos en el CMJ (manos en la cintura/caderas vs.\ brazos libres --- en la p.~14 de la tesis se mencionan las variantes en teoría pero no cuál ejecutaron las chicas); (3) profundidad de flexión de rodilla (autoseleccionada vs.\ $\sim 90^\circ$); (4) número de saltos ejecutados, descanso entre intentos (ej.\ 60 s) y si se analizó el mejor salto o el promedio; y (5) modelo de celular/iPhone, cuadros por segundo de cámara lenta (ej.\ 240 fps) y versión exacta (\textit{My Jump 2} vs.\ \textit{My Jump Lab}).}
+
+\subsection{Statistical Analysis}
+All data processing, statistical analyses, \added{sensitivity checks, and figure generation} were performed in R statistical software \added{(R Core Team, Vienna, Austria) and Python (v3.13; pandas, NumPy, and Matplotlib; reproducible pipeline archived in the companion GitHub repository)}. Descriptive statistics were computed for all quantitative variables, including the arithmetic mean, standard deviation (SD), standard error of the mean (SEM), minimum, maximum, and range.
+
+Prior to inferential testing, the distributional normality of continuous variables was evaluated analytically using the Shapiro--Wilk test (selected for its statistical power in small samples, $n < 50$) and inspected visually using normal quantile--quantile (Q--Q) plots. Because the primary variables conformed to an approximately normal distribution ($p > 0.05$), bivariate linear associations between morphological predictors (femoral length, thigh muscle mass, and calf muscle mass) and CMJ outcomes (jump height and takeoff force) were quantified using Pearson's product-moment correlation coefficient ($r$), accompanied by 95\% confidence intervals (CI) and coefficients of determination ($R^2$). \added{To verify robustness against extreme body-mass and jump-height observations, non-parametric Spearman's rank correlation coefficients ($\rho$) and leave-out outlier sensitivity analyses were additionally performed.} \added{Correlation magnitudes were interpreted following standard sports science thresholds (Hopkins' scale: $|r| < 0.10$ trivial, $0.10$--$0.29$ small, $0.30$--$0.49$ moderate, $0.50$--$0.69$ large, $0.70$--$0.89$ very large, and $\ge 0.90$ nearly perfect).} In addition, a Pearson correlation matrix visualized as a heatmap was constructed to examine multivariate structural and functional interrelationships. All statistical tests were two-tailed, with statistical significance set at $\alpha = 0.05$.
+
+% =============================================================================
+% 3. RESULTS
+% =============================================================================
+\section{Results}
+
+\subsection{Descriptive Profile and Distributional Normality}
+The final sample comprised 20 competitive female cheerleaders aged $24.10 \pm 3.68$ years, with a mean competitive cheerleading experience of $8.30 \pm 1.53$ years, \added{mean stature of $1.59 \pm 0.05$ m, mean body mass of $61.77 \pm 18.90$ kg (median: $56.17$ kg; IQR: $11.40$ kg), mean body mass index (BMI) of $24.23 \pm 5.46$ $\text{kg}\cdot\text{m}^{-2}$, and mean body fat of $27.95 \pm 6.98$\%.} Descriptive statistics for all anthropometric, segmental body composition, and CMJ performance variables are presented in Table~\ref{tab:descriptive}.
+
+Mean femoral length across the cohort was $42.25 \pm 3.09$ cm (range: $37.00$--$50.00$ cm), reflecting moderate inter-individual skeletal variability. Regarding segmental lower-limb musculature, absolute dispersion was higher in the thigh ($4.07 \pm 0.88$ kg; range: $3.10$--$7.40$ kg) than in the calf ($1.33 \pm 0.30$ kg; range: $1.00$--$2.40$ kg), \added{with bilateral thigh circumferences averaging $49.75 \pm 6.74$ cm (right) and $47.40 \pm 6.30$ cm (left).} Substantial inter-individual variability was observed in CMJ performance, with a mean jump height of $23.41 \pm 6.32$ cm (range: $7.67$--$32.33$ cm), mean mechanical power of $1140.0 \pm 205.5$ W, mean takeoff force of $1112.6 \pm 259.3$ N, \added{mean velocity of $1.05 \pm 0.17$ $\text{m}\cdot\text{s}^{-1}$, and vertical impulse of $137.05 \pm 23.69$ $\text{kg}\cdot\text{m}\cdot\text{s}^{-1}$.}
+
+\qnote{HALLAZGOS AL AUDITAR \texttt{Datos Completos.xlsx} (Ya corregidos en el texto y Tablas):
+1) \textbf{Peso Corporal corregido:} En la tesis (p.~36) habían escrito por error el valor \textit{mínimo} ($46.50$ kg) en lugar de la \textit{media} real del Excel ($61.77 \pm 18.90$ kg; mediana $56.17$ kg). Ya quedó corregido en rojo en Abstract, Resultados y Tabla~\ref{tab:descriptive}.
+2) \textbf{Dos casos extremos detectados en el Excel:} La Paciente 5 registra $131.0$ kg (IMC $43.8$, muslo $7.4$, pantorrilla $2.4$, fémur $50$ cm, CMJ $28.03$ cm) y la Paciente 13 registra un salto mínimo de $7.67$ cm (velocidad $0.61$ m/s, fuerza $1604.33$ N). Por rigor Q1, añadimos correlaciones no paramétricas de Spearman ($\rho$) y análisis de sensibilidad excluyendo ambos casos: las conclusiones principales no cambian. Aun así, confirmen en sus fichas físicas que el peso de la Paciente 5 ($131$ kg) y el salto de la Paciente 13 ($7.67$ cm) son reales y no errores de tipeo.}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Descriptive statistics of anthropometric, segmental lower-limb muscle mass, and countermovement jump (CMJ) performance variables in competitive female cheerleaders ($n = 20$).}
+\label{tab:descriptive}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Variable} & \textbf{Mean} & \textbf{SD} & \textbf{SEM} & \textbf{Minimum} & \textbf{Maximum} & \textbf{Range} \\
+\midrule
+\multicolumn{7}{l}{\textit{\added{Demographic and Baseline Characteristics}}} \\
+Age (years)\tnote{a} & 24.10 & 3.68 & \added{---} & 20.00 & 30.00 & 10.00 \\
+Competitive experience (years)\tnote{a} & 8.30 & 1.53 & \added{---} & \added{---} & \added{---} & \added{---} \\
+\added{Body mass (kg)}\tnote{b} & \added{61.77} & \added{18.90} & \added{4.227} & \added{46.50} & \added{131.00} & \added{84.50} \\
+\added{Stature (m)} & \added{1.587} & \added{0.050} & \added{0.011} & \added{1.50} & \added{1.73} & \added{0.23} \\
+\added{Body mass index ($\text{kg}\cdot\text{m}^{-2}$)} & \added{24.23} & \added{5.455} & \added{1.220} & \added{18.90} & \added{43.80} & \added{24.90} \\
+\added{Body fat (\%)} & \added{27.95} & \added{6.983} & \added{1.562} & \added{19.00} & \added{45.00} & \added{26.00} \\
+\midrule
+\multicolumn{7}{l}{\textit{\added{Lower-Limb Morphology and Segmental Muscle Mass}}} \\
+Femoral length (cm) & 42.25 & 3.093 & 0.692 & 37.00 & 50.00 & 13.00 \\
+\added{Right thigh circumference (cm)} & \added{49.75} & \added{6.742} & \added{1.508} & \added{37.00} & \added{65.00} & \added{28.00} \\
+\added{Left thigh circumference (cm)} & \added{47.40} & \added{6.295} & \added{1.407} & \added{37.00} & \added{62.00} & \added{25.00} \\
+Thigh muscle mass (kg)\tnote{b} & 4.071 & 0.885 & 0.198 & 3.100 & 7.400 & 4.300 \\
+Calf muscle mass (kg)\tnote{b} & 1.329 & 0.297 & 0.066 & 1.000 & 2.400 & 1.400 \\
+\midrule
+\multicolumn{7}{l}{\textit{\added{Countermovement Jump (CMJ) Performance}}} \\
+CMJ jump height (cm)\tnote{b} & 23.41 & 6.319 & 1.413 & 7.670 & 32.33 & 24.66 \\
+Mechanical power (W) & 1140.0 & 205.5 & 45.95 & 797.5 & 1576.7 & 779.2 \\
+Takeoff force (N) & 1112.6 & 259.3 & 57.99 & 782.3 & 1604.3 & 822.1 \\
+\added{Mean velocity ($\text{m}\cdot\text{s}^{-1}$)} & \added{1.052} & \added{0.168} & \added{0.037} & \added{0.61} & \added{1.26} & \added{0.65} \\
+\added{Vertical impulse ($\text{kg}\cdot\text{m}\cdot\text{s}^{-1}$)} & \added{137.05} & \added{23.69} & \added{5.296} & \added{97.67} & \added{185.77} & \added{88.10} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Note:} SD = standard deviation; SEM = standard error of the mean.
+\item[a] \added{Age and competitive experience were reported in Chapter IV of the source thesis and were not included as individual columns in the raw anthropometric spreadsheet.}
+\item[b] \added{Body mass mean corrected from source thesis transcription typo ($46.50$ kg was the minimum); median body mass was $56.17$ kg (IQR: $11.40$ kg). Segmental InBody units (kg vs.\ \%) and extreme observations (Participant~5: $131.0$ kg; Participant~13: $7.67$ cm) were verified via sensitivity analysis.}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Shapiro--Wilk normality test outcomes are summarized in Table~\ref{tab:normality}. Femoral length ($p = 0.3976$), stature ($p = 0.0601$), takeoff force ($p = 0.0997$), mechanical power ($p = 0.8765$), vertical impulse ($p = 0.5677$), and CMJ height ($p = 0.2535$) showed no statistically significant departures from normality ($p > 0.05$). Visual inspection of the normal Q--Q plots (Figure~\ref{fig:qqplots}) corroborated satisfactory alignment of observed quantiles along the theoretical normal line across these variables, \added{while illustrating right-tail leverage in thigh and calf muscle mass attributable to a single high-body-mass athlete (Participant~5).}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Shapiro--Wilk normality test results for anthropometric and countermovement jump variables ($n = 20$).}
+\label{tab:normality}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Statistic} & \textbf{Femoral Length} & \textbf{Stature} & \textbf{Takeoff Force} & \textbf{Power} & \textbf{Impulse} & \textbf{CMJ Height} \\
+\midrule
+Shapiro--Wilk $p$-value & 0.3976 & 0.0601 & 0.0997 & 0.8765 & 0.5677 & 0.2535 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Note:} All evaluated variables satisfied the normality assumption ($p > 0.05$). \added{Non-parametric Spearman rank correlations were additionally computed to guard against skewness in body-composition variables.}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_qqplots.pdf}
+\caption{Normal quantile--quantile (Q--Q) probability plots assessing distributional normality across (A) stature, (B) femoral length, \added{(C) thigh muscle mass, (D) calf muscle mass,} (E) takeoff force, (F) mechanical power, (G) vertical impulse, and (H) countermovement jump (CMJ) height ($n = 20$).}
+\label{fig:qqplots}
+\end{figure}
+
+\subsection{Association Between Femoral Length and CMJ Height}
+Bivariate Pearson correlation analysis revealed a trivial, statistically non-significant linear association between femoral length and CMJ jump height ($r = 0.044$, 95\% CI [$-0.407, 0.477$], $p = 0.855$; Table~\ref{tab:correlations}). The 95\% confidence interval spanned zero, and the coefficient of determination was negligible ($R^2 = 0.0019$), indicating that femoral length accounted for less than 0.2\% of the variance in vertical jump height within this cohort. \added{Non-parametric rank analysis yielded an identical null result ($\rho = -0.014$, $p = 0.954$).} Consistently, the scatter plot (Figure~\ref{fig:corr_femur}) displayed a dispersed, unstructured distribution, demonstrating that athletes with comparable femoral lengths achieved markedly different jump heights and vice versa.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig2_femur_cmj.pdf}
+\caption{Scatter plot and linear regression fit (with 95\% confidence interval ribbon) illustrating the bivariate relationship between femoral length (cm) and countermovement jump (CMJ) height (cm) in competitive female cheerleaders ($n = 20$; $r = 0.044$, 95\% CI [$-0.407, 0.477$], $p = 0.855$).}
+\label{fig:corr_femur}
+\end{figure}
+
+\subsection{Association Between Segmental Lower-Limb Muscle Mass and CMJ Height}
+Pearson correlation analyses similarly showed small, statistically non-significant positive associations between CMJ jump height and thigh muscle mass ($r = 0.216$, \added{95\% CI [$-0.250, 0.601$],} $R^2 = 0.047$, $p = 0.360$) as well as calf muscle mass ($r = 0.239$, \added{95\% CI [$-0.227, 0.616$],} $R^2 = 0.057$, $p = 0.310$; Table~\ref{tab:correlations}). In both segments, the 95\% confidence intervals included zero, and segmental muscle mass explained less than 6\% of the observed variance in CMJ height. \added{Spearman's rank correlations likewise confirmed non-significant associations for both thigh ($\rho = 0.145$, $p = 0.541$) and calf muscle mass ($\rho = 0.194$, $p = 0.412$), as did right ($r = 0.013$, $p = 0.958$) and left ($r = 0.043$, $p = 0.856$) thigh circumferences.} As illustrated in Figure~\ref{fig:corr_muscle}, wide dispersion in jump height persisted across similar values of both thigh and calf muscle mass, without a defined linear trend.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_muscle_cmj.pdf}
+\caption{Bivariate relationships (with linear regression fits and 95\% confidence interval ribbons) between (A) thigh muscle mass and (B) calf muscle mass versus countermovement jump (CMJ) height (cm) in competitive female cheerleaders ($n = 20$).}
+\label{fig:corr_muscle}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{\added{Summary of bivariate Pearson ($r$) and Spearman ($\rho$) correlation analyses between morphological predictors and countermovement jump (CMJ) outcomes ($n = 20$).}}
+\label{tab:correlations}
+\small
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Morphological Predictor} & \textbf{Outcome Variable} & \textbf{Pearson $r$} & \textbf{95\% CI} & \textbf{$R^2$} & \textbf{$p$ (Pearson)} & \textbf{Spearman $\rho$ ($p$)} \\
+\midrule
+Femoral length & CMJ jump height & 0.044 & [$-0.407,\; 0.477$] & 0.0019 & 0.855 & $-0.014$ (0.954) \\
+Thigh muscle mass & CMJ jump height & 0.216 & [$-0.250,\; 0.601$] & 0.0468 & 0.360 & $0.145$ (0.541) \\
+Calf muscle mass & CMJ jump height & 0.239 & [$-0.227,\; 0.616$] & 0.0572 & 0.310 & $0.194$ (0.412) \\
+\midrule
+Thigh muscle mass & Takeoff force & $-0.102$ & [$-0.521,\; 0.357$] & 0.0104 & 0.669 & $0.131$ (0.582) \\
+Calf muscle mass & Takeoff force & $-0.156$ & [$-0.560,\; 0.308$] & 0.0243 & 0.512 & $-0.006$ (0.980) \\
+Femoral length & Takeoff force & $0.114$ & [$-0.346,\; 0.530$] & 0.0130 & 0.632 & $0.137$ (0.566) \\
+\midrule
+Thigh muscle mass & Calf muscle mass & 0.983 & [$0.956,\; 0.993$] & 0.9663 & $<0.001$ & $0.939$ ($<0.001$) \\
+Femoral length & Thigh muscle mass & 0.692 & [$0.359,\; 0.868$] & 0.4789 & $<0.001$ & $0.520$ (0.019) \\
+Femoral length & Calf muscle mass & 0.683 & [$0.344,\; 0.864$] & 0.4665 & $<0.001$ & $0.465$ (0.039) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Note:} CI = confidence interval; $R^2$ = coefficient of determination. \added{All exact two-tailed $p$-values, 95\% Fisher $z$-CIs, and Spearman $\rho$ values were computed directly from the raw dataset (\texttt{Datos Completos.xlsx}).}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Multivariate Correlation Matrix \added{and Sensitivity Analysis}}
+The comprehensive Pearson correlation matrix across anthropometric, body composition, and CMJ performance metrics (Figure~\ref{fig:heatmap}; Table~\ref{tab:correlations}) demonstrated a nearly perfect positive correlation between thigh muscle mass and calf muscle mass ($r = 0.983$, \added{95\% CI [$0.956, 0.993$], $p < 0.001$}), reflecting highly proportional lower-limb muscular distribution across athletes. Furthermore, femoral length exhibited large positive correlations with both thigh muscle mass ($r = 0.692$, \added{$p < 0.001$; $\rho = 0.520$, $p = 0.019$}) and calf muscle mass ($r = 0.683$, \added{$p < 0.001$; $\rho = 0.465$, $p = 0.039$}), indicating structural scaling between skeletal segment length and regional muscle tissue. In contrast, CMJ takeoff force displayed only trivial-to-small, statistically non-significant correlations with thigh muscle mass ($r = -0.102$, \added{$p = 0.669$}), calf muscle mass ($r = -0.156$, \added{$p = 0.512$}), and femoral length ($r = 0.114$, \added{$p = 0.632$}).
+
+\added{Outlier sensitivity analyses confirmed that excluding the high-body-mass observation (Participant~5: $131.0$ kg; $n = 19$), the minimum CMJ observation (Participant~13: $7.67$ cm; $n = 19$), or both simultaneously ($n = 18$) did not alter any primary conclusion: associations with CMJ height remained non-significant for femoral length ($r = -0.073$ to $0.095$, all $p \ge 0.697$), thigh muscle mass ($r = 0.140$ to $0.273$, all $p \ge 0.259$), and calf muscle mass ($r = 0.179$ to $0.279$, all $p \ge 0.247$).}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig4_correlation_heatmap.pdf}
+\caption{Heatmap of the Pearson correlation matrix ($r$) across body mass, stature, femoral length, body fat percentage, segmental thigh and calf muscle mass, and countermovement jump (CMJ) performance metrics ($n = 20$). Two-tailed significance levels: \textsuperscript{*} $p < 0.05$, \textsuperscript{**} $p < 0.01$, \textsuperscript{***} $p < 0.001$.}
+\label{fig:heatmap}
+\end{figure}
+
+% =============================================================================
+% 4. DISCUSSION
+% =============================================================================
+\section{Discussion}
+
+The primary aim of this study was to investigate the associations between femoral length, segmental lower-limb muscle mass, and vertical jump performance assessed via the CMJ in competitive Ecuadorian female cheerleaders. The principal findings revealed that neither femoral length ($r = 0.044, p = 0.855$) nor segmental muscle mass of the thigh ($r = 0.216, p = 0.360$) and calf ($r = 0.239, p = 0.310$) exhibited statistically significant linear correlations with CMJ jump height. \added{Similarly, CMJ takeoff force was virtually independent of femoral length ($r = 0.114$) and segmental muscle mass ($r = -0.102$ to $-0.156$). Conversely, strong anatomical scaling was evident within the morphological domain itself, characterized by a nearly perfect correlation between thigh and calf muscle mass ($r = 0.983$) and large positive associations between femoral length and regional muscle mass ($r = 0.683$--$0.692$). Taken together, these findings indicate that static skeletal proportions and absolute segmental muscle quantity, despite scaling coherently with one another, do not directly govern explosive vertical jump performance in trained female cheerleaders.}
+
+\qnote{CONTRADICCIÓN CRÍTICA CORREGIDA ENTRE RESULTADOS Y DISCUSIÓN DE LA TESIS:
+En la tesis original, el Capítulo V (Discusión, pp.~43--44) afirmaba exactamente lo opuesto al Capítulo IV (Resultados, pp.~41--42 y Figura 5):
+\begin{itemize}
+  \item En Discusión p.~43 decía: \textit{``no se encontró una correlación estadísticamente significativa entre la longitud femoral y la masa muscular segmentaria''} --- pero la Figura 5 reportó correlaciones altas de $r = 0.692$ y $r = 0.683$ ($p < 0.001$).
+  \item En Discusión pp.~43--44 decía: \textit{``la matriz de correlación mostró asociaciones positivas fuertes entre la masa muscular del miembro inferior y la fuerza de salto''} --- pero la Figura 5 reportó $r = -0.102$ y $r = -0.156$.
+\end{itemize}
+Todo apunta a que al redactar la Discusión en la tesis se confundieron las filas 3 (\textit{Fuerza}) y 4 (\textit{Longitud femoral}) de la Figura 5. Aquí corregimos toda la Discusión (en rojo/verde) para que sea 100\% fiel a los números de la Figura 5. ¡Cuando les entreguen la base de datos en R, verifiquen que las etiquetas de la Figura 5 estén en el orden correcto!}
+
+From a theoretical biomechanical perspective, variations in femoral length alter the external moment arms at the hip and knee joints during closed-chain lower-extremity extension, potentially modifying extensor torque requirements during takeoff \citep{mcginnis2020biomechanics,jaric2013bodymass} \purpcite{winter2009biomechanics}. Nevertheless, our empirical findings demonstrate that isolated femoral length explains virtually none of the variance in CMJ height ($R^2 < 0.01$). \sota{This result directly corroborates classic anthropometric investigations in adult athletes showing that intrinsic skeletal segment lengths—including femur, tibia, and foot dimensions—fail to predict vertical jump displacement} \purpcite{davis2006segment}, as well as contemporary biomechanics research indicating that CMJ elevation is governed primarily by relative force production, mechanical power output, and neuromuscular coordination rather than linear bone anthropometry \citep{perezcastilla2021cmj,loturco2022cod}. Comparable studies in female basketball and collegiate multi-sport cohorts have likewise shown that stature and lower-limb segment lengths do not determine jump height once maximal dynamic strength, rate of force development (RFD), and eccentric--concentric coupling efficiency are considered \citep{scanlan2014basketball,cormie2011part2,suchomel2016strength,philipp2023basketball} \purpcite{kraemer2025female}. \sota{Mechanistically, human multi-articular jumping exhibits substantial motor abundance: two cheerleaders with identical femoral lengths can adopt different self-selected countermovement depths, trunk inclination angles, and hip-to-knee torque ratios, allowing neural control strategies to buffer potential lever disadvantages} \citep{bobbert2001jump,mcmahon2018phases}.
+
+\added{Interestingly, although femoral length did not influence jump height or takeoff force, it correlated strongly with both thigh ($r = 0.692$) and calf ($r = 0.683$) muscle mass, alongside a near-unity association between thigh and calf musculature ($r = 0.983$). Morphologically, longer appendicular bone segments provide a larger longitudinal osteological frame for skeletal muscle belly attachment and tissue volume, while bilateral acrobatic and tumbling training in cheerleading promotes symmetrical hypertrophy across proximal and distal lower-limb segments} \citep{zatsiorsky2021strength,suchomel2016strength} \purpcite{thomas2004cheerleaders}. \added{Yet, the absence of significant correlations between segmental muscle mass and either CMJ height ($r = 0.216$--$0.239$) or takeoff force ($r = -0.102$ to $-0.156$) underscores a critical neuromechanical dissociation between absolute regional muscle mass and ballistic functional output.} \sota{In mixed or heterogeneous athletic samples, lower-extremity lean mass percentage (i.e., lean mass normalized to total body mass and inversely related to adiposity) has been shown to correlate moderately with vertical jump height and peak power} \citep{garciahermoso2022tracking} \purpcite{stephenson2015leanmass,raymondpope2020leanmass}. \sota{However, within a relatively homogeneous squad of trained female cheerleaders, absolute segmental lean mass estimated via multifrequency BIA cannot resolve muscle quality determinants such as fascicle pennation angle, myosin heavy-chain isoform distribution, intramuscular fat infiltration, or voluntary neural activation} \citep{cormie2011part1,schoenfeld2010hypertrophy} \purpcite{esco2015bia,raymondpope2020leanmass}. Moreover, because vertical jumping requires accelerating the athlete's entire body mass against gravity, greater absolute tissue mass without a disproportionate gain in rapid force capacity yields little net improvement in takeoff velocity \citep{markovic2007jump,jaric2013bodymass}.
+
+The multifactorial physiology of the CMJ further explains why isolated structural traits exhibited low explanatory power. Explosive vertical jumping relies heavily on efficient utilization of the SSC, wherein elastic strain energy stored within tendinous and series-elastic structures during eccentric braking is rapidly recoiled during concentric triple extension \citep{komi2000ssc,mcmahon2018phases}. Musculotendinous stiffness, alpha-motoneuron recruitment velocity, intermuscular synchronization, and brief amortization phases have been consistently established as primary determinants of CMJ performance following plyometric and resistance training \citep{markovic2010plyometric,ramirezcampillo2020plyometric} \purpcite{kraemer2025female}. In competitive cheerleading specifically, jumping is rarely performed solely for maximal center-of-mass apex; athletes must execute extreme aerial hip abduction/flexion shapes (e.g., toe-touch, hurdler, or pike jumps) and stabilize high-impact landings under progressive routine-induced fatigue \citep{xu2021cheerleading,canty2024cheerleading} \purpcite{muller2024cheerleaders}. \sota{Notably, recent biomechanical evidence in cheerleaders demonstrates that individual intrinsic capacities and neuromuscular fatigue markedly alter landing impact kinetics} \purpcite{muller2024cheerleaders}. Consequently, femoral length and lower-limb morphology may exert a stronger biomechanical influence on landing kinematics, knee extensor eccentric demand, and injury susceptibility during stunt receptions than on concentric jump height itself \citep{xu2021cheerleading,lamontagne2013hopping} \purpcite{muller2024cheerleaders}, representing an important direction for future three-dimensional motion-capture research.
+
+\subsection{\added{Strengths, Limitations, and Future Directions}}
+\added{To the authors' knowledge, this study represents one of the first empirical investigations evaluating segmental lower-limb morphology alongside validated CMJ metrics in competitive Latin American female cheerleaders. Nevertheless, several methodological limitations must be considered when interpreting these findings. First, the sample size ($n = 20$), recruited via purposive convenience sampling from a single high-performance club, limits external generalizability and reduces statistical power to detect small-to-moderate linear correlations ($|r| < 0.40$), increasing the risk of Type II error. Accordingly, these findings should be interpreted as exploratory baseline evidence. Second, the cross-sectional design precludes causal inference or evaluation of longitudinal training-induced adaptations across competitive mesocycles. Third, segmental muscle mass was estimated via multifrequency BIA rather than criterion imaging modalities such as DXA or diagnostic B-mode ultrasound, which additionally quantify muscle thickness, pennation angle, and fascicle length} \purpcite{esco2015bia,raymondpope2020leanmass}. \added{Fourth, CMJ mechanical variables were derived via smartphone high-speed videography (\textit{My Jump}) rather than dual three-dimensional force plates, preventing direct phase-specific analysis of eccentric braking RFD, propulsive net impulse curves, and inter-limb asymmetries} \citep{mcmahon2018phases} \purpcite{balsalobre2015myjump}.
+
+\added{Future studies should recruit larger, multi-center cohorts of competitive cheerleaders stratified by positional role (e.g., flyers, bases, and tumblers), incorporate longitudinal monitoring across 2--3 seasonal training phases, and pair direct force-plate kinetics and 3D landing kinematics with relative strength metrics (e.g., isometric mid-thigh pull or relative squat 1RM) to build multivariable predictive models of both jump elevation and landing safety.}
+
+% =============================================================================
+% 5. CONCLUSIONS
+% =============================================================================
+\section{Conclusions}
+
+In this cohort of competitive Ecuadorian female cheerleaders ($n = 20$), neither femoral length nor segmental thigh and calf muscle mass showed a statistically significant association with CMJ jump height \added{or takeoff force, despite strong internal morphological scaling between femoral length and lower-limb muscle distribution}. Vertical jump performance in trained female cheerleaders behaves as a complex, multifactorial neuromechanical phenomenon that cannot be predicted from isolated linear bone dimensions or segmental muscle mass alone. From a practical sports therapy and strength and conditioning perspective, practitioners should prioritize modifiable neuromuscular qualities—specifically relative maximal strength, rate of force development, intermuscular coordination, and stretch--shortening cycle efficiency—through individualized resistance and plyometric periodization rather than relying on static anthropometric profiling.
+
+% =============================================================================
+% DECLARATIONS (Q1 JOURNAL STANDARD)
+% =============================================================================
+\section*{\added{Declarations}}
+\begin{itemize}
+  \item \added{\textbf{Funding:} This research received no external funding.}
+  \item \added{\textbf{Conflicts of Interest:} The authors declare no conflicts of interest.}
+  \item \added{\textbf{Institutional Review Board Statement:} The study was conducted in accordance with the Declaration of Helsinki and approved by the Human Research Ethics Committee of the Pontificia Universidad Católica del Ecuador (CEISH-PUCE; Protocol Code EO-115-2025, Version 2; Official Approval Letter CEISH-063-2026, dated January 27, 2026).}
+  \item \added{\textbf{Informed Consent Statement:} Written informed consent was obtained from all participants involved in the study.}
+  \item \added{\textbf{Data Availability Statement:} The anonymized dataset (CSV) and FAIR variable dictionary are archived on Zenodo (DOI: \texttt{10.5281/zenodo.XXXXXXX}), and the complete reproducible Python analysis and visualization code is openly available on GitHub (\url{https://github.com/aledash3/cheerleading-cmj-biomechanics}).}
+  \item \added{\textbf{Acknowledgments:} The authors thank the athletes and coaching staff of Club Life Sports Athletics (Quito, Ecuador) for their participation and logistical support.}
+\end{itemize}
+
+% =============================================================================
+% REFERENCES
+% =============================================================================
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

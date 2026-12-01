@@ -1,0 +1,15 @@
+variable,label,n,mean,sd,sem,median,iqr,min,max,range
+body_mass_kg,Body Mass (kg),20,61.77,18.9042,4.2271,56.175,11.4,46.5,131.0,84.5
+stature_m,Stature (m),20,1.587,0.0502,0.0112,1.58,0.0425,1.5,1.73,0.23
+femoral_length_cm,Femoral Length (cm),20,42.25,3.0929,0.6916,42.5,4.25,37.0,50.0,13.0
+bmi_kg_m2,BMI (kg/m²),20,24.225,5.4548,1.2197,22.9,3.475,18.9,43.8,24.9
+right_thigh_circumference_cm,Right Thigh Circumference (cm),20,49.75,6.7424,1.5077,48.0,4.5,37.0,65.0,28.0
+left_thigh_circumference_cm,Left Thigh Circumference (cm),20,47.4,6.2945,1.4075,46.0,4.5,37.0,62.0,25.0
+thigh_muscle_mass_inbody,Thigh Muscle Mass (InBody),20,4.071,0.8846,0.1978,3.85,0.45,3.1,7.4,4.3
+calf_muscle_mass_inbody,Calf Muscle Mass (InBody),20,1.3285,0.2972,0.0665,1.3,0.225,1.0,2.4,1.4
+body_fat_pct,Body Fat (%),20,27.95,6.9833,1.5615,27.0,7.725,19.0,45.0,26.0
+takeoff_force_n,Takeoff Force (N),20,1112.5505,259.3346,57.989,1081.235,384.5875,782.27,1604.33,822.06
+mechanical_power_w,Mechanical Power (W),20,1140.032,205.5065,45.9527,1122.8,300.3225,797.53,1576.7,779.17
+mean_velocity_m_s,Mean Velocity (m/s),20,1.0525,0.1676,0.0375,1.095,0.1775,0.61,1.26,0.65
+vertical_impulse_kg_m_s,Vertical Impulse (kg·m/s),20,137.045,23.6862,5.2964,135.465,32.725,97.67,185.77,88.1
+cmj_height_cm,CMJ Jump Height (cm),20,23.412,6.3191,1.413,24.55,7.46,7.67,32.33,24.66

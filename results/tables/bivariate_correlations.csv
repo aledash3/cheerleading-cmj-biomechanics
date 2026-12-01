@@ -1,0 +1,13 @@
+predictor,outcome,n,pearson_r,ci95_low,ci95_high,r_squared,t_statistic,pearson_p,magnitude,spearman_rho,spearman_p
+femoral_length_cm,cmj_height_cm,20,0.0438,-0.4066,0.477,0.0019,0.1858,0.85465,trivial,-0.0137,0.954392
+thigh_muscle_mass_inbody,cmj_height_cm,20,0.2162,-0.2502,0.6012,0.0468,0.9396,0.359873,small,0.1454,0.540812
+calf_muscle_mass_inbody,cmj_height_cm,20,0.2392,-0.2273,0.6165,0.0572,1.0454,0.309679,small,0.1941,0.412275
+right_thigh_circumference_cm,cmj_height_cm,20,0.0127,-0.4323,0.4526,0.0002,0.0537,0.957747,trivial,0.0469,0.8444
+left_thigh_circumference_cm,cmj_height_cm,20,0.0434,-0.4069,0.4768,0.0019,0.1844,0.855771,trivial,0.1359,0.567798
+body_fat_pct,cmj_height_cm,20,0.2377,-0.2289,0.6155,0.0565,1.0383,0.312891,small,0.1068,0.654142
+thigh_muscle_mass_inbody,takeoff_force_n,20,-0.1021,-0.5211,0.3566,0.0104,-0.4353,0.668517,small,0.1311,0.581756
+calf_muscle_mass_inbody,takeoff_force_n,20,-0.1556,-0.5596,0.3081,0.0242,-0.6684,0.512362,small,-0.0061,0.979675
+femoral_length_cm,takeoff_force_n,20,0.1141,-0.3459,0.5299,0.013,0.4873,0.631921,small,0.1367,0.565558
+thigh_muscle_mass_inbody,calf_muscle_mass_inbody,20,0.9828,0.9561,0.9933,0.9659,22.5928,0.0,nearly_perfect,0.9394,0.0
+femoral_length_cm,thigh_muscle_mass_inbody,20,0.6919,0.3594,0.8685,0.4787,4.0654,0.000726,large,0.5196,0.01887
+femoral_length_cm,calf_muscle_mass_inbody,20,0.6829,0.3444,0.8642,0.4663,3.9657,0.000907,large,0.4654,0.038646

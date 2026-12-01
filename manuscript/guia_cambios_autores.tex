@@ -1,0 +1,85 @@
+% =============================================================================
+% DOCUMENTO SEPARADO: CARÁTULA / GUÍA DE CONTROL DE CAMBIOS PARA LOS AUTORES
+% En Overleaf: Para ver o descargar este PDF por separado, abre el Menú (arriba
+% a la izquierda) -> "Main document" -> selecciona "guia_cambios_autores.tex"
+% y presiona Recompile. Para volver al paper, selecciona "main.tex".
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{q1red}{RGB}{190,18,30}
+\definecolor{q1green}{RGB}{0,120,60}
+\definecolor{q1purple}{RGB}{126,34,206}
+\definecolor{q1guideBg}{RGB}{248,250,252}
+\definecolor{q1guideBorder}{RGB}{71,85,105}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Guía de Control de Cambios y Auditoría Q1}\\[0.2cm]
+  {\large\textcolor{black!70}{Adaptación de Tesis de Maestría a Manuscrito Científico IMRaD (\texttt{main.tex})}}\\[0.15cm]
+  \rule{\linewidth}{0.8pt}
+\end{center}
+
+\vspace{0.2cm}
+\noindent
+Este documento independiente resume en \textbf{español} cómo leer las marcas de colores dentro del manuscrito principal (\texttt{main.tex}) y detalla las correcciones metodológicas y bibliográficas aplicadas para apuntar a una revista indexada \textbf{Q1}.
+
+\noindent
+\textit{Tip para el envío final:} En la línea 30 de \texttt{main.tex}, al cambiar \texttt{\textbackslash trackchangestrue} por \texttt{\textbackslash trackchangesfalse}, todo el texto del paper pasa automáticamente a color negro limpio y se ocultan todos los recuadros internos de notas.
+
+\section*{1. Código de Colores en \texttt{main.tex}}
+\begin{itemize}
+  \item \textbf{Negro:} Traducción y síntesis fiel al inglés del contenido original de la tesis de maestría (\textit{Tesis Maestría Kathy\_5.pdf}).
+  \item \textcolor{q1red}{\textbf{Rojo (\texttt{\textbackslash added\{...\}}):}} Adaptaciones estructurales, metodológicas y estadísticas para estándar IMRaD Q1 (redacción del \textit{Abstract} estructurado con resultados numéricos reales, conversión de verbos de futuro a pasado, sección de \textit{Strengths \& Limitations}, tabla resumen de correlaciones y corrección de contradicciones entre Resultados y Discusión).
+  \item \textcolor{q1green}{\textbf{Verde (\texttt{\textbackslash sota\{...\}}):}} \textbf{Ampliación nueva del Estado del Arte} integrada en \textit{Introduction}, \textit{Materials and Methods} y \textit{Discussion} (demandas biomecánicas de aterrizaje e impacto en \textit{cheerleading}, alometría femoral y compensación interarticular, validez de BIA multifrecuencia vs.\ DXA en mujeres atletas y disociación entre masa muscular absoluta y calidad neuromuscular).
+  \item \textcolor{q1purple}{\textbf{Morado en negrita (\texttt{\textbackslash purpcite\{...\}}):}} \textbf{Citas bibliográficas reemplazadas} (de castellano o revistas locales a artículos internacionales Q1/Q2 en inglés con DOI verificado) y \textbf{nuevas citas en inglés} añadidas al Estado del Arte (resaltadas también en morado en la sección final \textit{References}).
+\end{itemize}
+
+\section*{2. Principales Recortes y Correcciones respecto a la Tesis}
+\begin{enumerate}
+  \item \textbf{Eliminación de secciones propias de tesis:} Se retiraron portadas institucionales, dedicatorias, agradecimientos extensos, listas de abreviaturas/índices, resumen en español, definiciones enciclopédicas del Marco Teórico, Tablas 1 y 2 teóricas (tipos de fibras musculares y fases del CMJ), descripción de medición de circunferencias con cinta métrica (no utilizada en Resultados, ya que se evaluó con InBody), Tabla 3 de operacionalización de variables y Figura 1 (captura comercial de la app \textit{My Jump 2}).
+  \item \textbf{Corrección de contradicción crítica entre Resultados y Discusión:} En el Capítulo V de la tesis (pp.~43--44) se afirmó por error que \textit{no} existía correlación entre longitud femoral y masa muscular y que \textit{sí} existía correlación fuerte entre masa muscular y fuerza de salto, lo cual contradecía los propios valores de la Figura 5 (pp.~41--42: $r = 0.692$ y $0.683$ entre fémur y masa muscular; $r = -0.102$ y $-0.156$ entre fuerza de salto y masa muscular). Se corrigió la Discusión para que sea 100\% fiel a los datos de Resultados.
+  \item \textbf{Depuración de errores bibliográficos:} Se eliminó la referencia \#6 de la tesis (\textit{Peng et al., 2012, J Chem Theory Comput}), que correspondía por error de gestor bibliográfico a un artículo de química inorgánica sobre espectros vibracionales de porfirinas de hierro; se fusionó la referencia duplicada (\#5 y \#19); se corrigió el autor corrupto \texttt{???Knoek Van Soest} (\#2); y se retiraron tesis locales de pregrado no indexadas. Se conservó únicamente \textbf{1 cita regional} (\textit{Quintero Palma et al., 2023}) para respaldar el vacío de estudios biomecánicos en Sudamérica/Ecuador.
+\end{enumerate}
+
+\section*{3. Equivalencia de Citas Reemplazadas (\textcolor{q1purple}{Morado})}
+
+\vspace{0.15cm}
+\noindent
+\small
+\begin{tabular}{p{0.44\linewidth}p{0.51\linewidth}}
+  \toprule
+  \textbf{Cita original en castellano / local (Quitada)} & \textbf{Reemplazo / Adición Q1 en inglés (\textcolor{q1purple}{Morado en \texttt{main.tex}})} \\
+  \midrule
+  Leal et al.\ (2012); Arcila Arango et al.\ (2016) \textit{[Palancas mecánicas]} & \textcolor{q1purple}{\textbf{Winter (2009)}} --- \textit{Biomechanics and Motor Control of Human Movement} (Wiley; referencia mundial en palancas). \\[0.15cm]
+  Gómez-Aguilar et al.\ (2017) \textit{[Cinta métrica miembro inferior]} & \textcolor{q1purple}{\textbf{Neelly et al.\ (2013)}} --- \textit{Physiother Theory Pract} (validez y fiabilidad de medición ASIS con cinta métrica vs.\ TC). \\[0.15cm]
+  González Arango et al.\ (2022); Berral-De La Rosa et al.\ (2016) \textit{[DEXA y masa muscular]} & \textcolor{q1purple}{\textbf{Esco et al.\ (2015); Raymond-Pope et al.\ (2020)}} --- \textit{J Strength Cond Res} (BIA multifrecuencia vs.\ DXA y fuerza en mujeres atletas). \\[0.15cm]
+  Benavides-Roca et al.\ (2021, 2025) \textit{[Masa muscular miembro inferior y salto]} & \textcolor{q1purple}{\textbf{Stephenson et al.\ (2015)}} --- \textit{J Strength Cond Res} (masa magra de extremidad inferior y rendimiento de salto). \\[0.15cm]
+  Martín-Miguel et al.\ (2025) \textit{[Salto vertical en élite y sexo]} & \textcolor{q1purple}{\textbf{Kraemer et al.\ (2025)}} --- \textit{J Strength Cond Res} (perfiles neuromusculares de CMJ en mujeres atletas NCAA Div.\ I). \\[0.15cm]
+  Perwira Bakti et al.\ (2023, \textit{Retos}) \textit{[Longitud de pierna y salto]} & \textcolor{q1purple}{\textbf{Davis et al.\ (2006)}} --- \textit{J Strength Cond Res} (relación entre longitud femoral/segmentaria y salto vertical). \\[0.15cm]
+  \textit{Nuevas citas Q1 añadidas para Estado del Arte y validación de My Jump} & \textcolor{q1purple}{\textbf{Balsalobre-Fernández et al.\ (2015)}} (\textit{J Sports Sci}); \textcolor{q1purple}{\textbf{Haynes et al.\ (2019)}} (\textit{J Sports Med Phys Fitness}); \textcolor{q1purple}{\textbf{Thomas et al.\ (2004)}} (\textit{JSCR}); \textcolor{q1purple}{\textbf{Müller et al.\ (2024)}} (\textit{Front Sports Act Living}). \\
+  \bottomrule
+\end{tabular}
+
+\normalsize
+\section*{4. Integración de \texttt{Datos Completos.xlsx}, Oficio CEISH y Pendientes Menores}
+\begin{itemize}
+  \item \textbf{Aprobación Ética integrada (LISTO):} Se incorporó en \textit{Methods} y \textit{Declarations} el oficio oficial \textbf{CEISH-063-2026} (código \textbf{EO-115-2025, V2}, revisión expedita aprobada el 27 de enero de 2026 por el CEISH-PUCE) y la filiación exacta de la \textit{Maestría de Terapia del Deporte y Ejercicio, Facultad de Salud y Bienestar}.
+  \item \textbf{Error de peso corporal corregido (LISTO):} La base de datos confirmó que la media real del peso es \textbf{$61.77 \pm 18.90$ kg} (mediana $56.17$ kg, IQR $11.40$ kg). En la tesis original (p.~36) se había copiado por error el valor mínimo ($46.50$ kg) en lugar de la media.
+  \item \textbf{4 Figuras Q1 regeneradas desde el Excel (LISTO):} Se reemplazaron todos los placeholders por figuras vectoriales en \texttt{figures/} (\texttt{fig1\_qqplots.pdf}, \texttt{fig2\_femur\_cmj.pdf}, \texttt{fig3\_muscle\_cmj.pdf} y \texttt{fig4\_correlation\_heatmap.pdf}) con ejes corregidos, bandas de IC al 95\% y mapa de calor completo de 9 variables con asteriscos de significancia.
+  \item \textbf{Sensibilidad a valores extremos (LISTO):} Se añadieron correlaciones no paramétricas de Spearman ($\rho$) y análisis de sensibilidad excluyendo a la Paciente 5 ($131.0$ kg) y a la Paciente 13 ($7.67$ cm): en todos los escenarios los hallazgos principales se mantienen idénticos.
+  \item \textbf{Únicos 3 detalles de protocolo de campo por confirmar antes del envío:} (1) modelo exacto del analizador InBody y confirmación de unidad (\texttt{kg} vs.\ \texttt{\%}) en la exportación de muslo/pantorrilla; (2) posición de brazos en el CMJ, número de saltos ejecutados y fps del celular en \textit{My Jump}; (3) verificar en fichas físicas si $131.0$ kg (Paciente 5) y $7.67$ cm (Paciente 13) son correctos.
+\end{itemize}
+
+\end{document}

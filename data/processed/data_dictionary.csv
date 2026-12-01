@@ -1,0 +1,16 @@
+column_name,data_type,units,role,instrument,description
+participant_id,integer,dimensionless,identifier,Pseudonymized alphanumeric code (1-20),Unique anonymized athlete identifier complying with CEISH-PUCE confidentiality.
+body_mass_kg,float,kg,anthropometric,InBody multifrequency BIA scale,Total body mass measured barefoot in light athletic attire after >=2 h fast.
+stature_m,float,m,anthropometric,Stadiometer,Standing body height measured in meters.
+femoral_length_cm,float,cm,predictor,Flexible inelastic anthropometric tape,Linear distance from anterior superior iliac spine (ASIS) to lateral femoral condyle.
+bmi_kg_m2,float,kg/m^2,anthropometric,Derived (body_mass_kg / stature_m^2),Body mass index.
+right_thigh_circumference_cm,float,cm,anthropometric,Flexible inelastic anthropometric tape,Right thigh circumference measured perpendicular to the longitudinal axis of the femur.
+left_thigh_circumference_cm,float,cm,anthropometric,Flexible inelastic anthropometric tape,Left thigh circumference measured perpendicular to the longitudinal axis of the femur.
+thigh_muscle_mass_inbody,float,kg (verify vs. % in raw InBody export),predictor,InBody multifrequency BIA analyzer,Segmental thigh skeletal muscle mass reported from BIA output.
+calf_muscle_mass_inbody,float,kg (verify vs. % in raw InBody export),predictor,InBody multifrequency BIA analyzer,Segmental calf skeletal muscle mass reported from BIA output.
+body_fat_pct,float,%,body_composition,InBody multifrequency BIA analyzer,Total body fat percentage.
+takeoff_force_n,float,N,outcome,My Jump high-speed smartphone video app,Estimated mean propulsive force during countermovement jump (CMJ) takeoff.
+mechanical_power_w,float,W,outcome,My Jump high-speed smartphone video app,Estimated mechanical power output during CMJ propulsion.
+mean_velocity_m_s,float,m/s,outcome,My Jump high-speed smartphone video app,Mean takeoff velocity derived from CMJ flight time.
+vertical_impulse_kg_m_s,float,kg*m/s,outcome,My Jump high-speed smartphone video app,Net vertical impulse applied during CMJ takeoff.
+cmj_height_cm,float,cm,primary_outcome,My Jump high-speed smartphone video app,Vertical countermovement jump height calculated from flight time (h = g * t^2 / 8).
